@@ -1,4 +1,49 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+node_modules/
+.expo/
+.expo-shared/
+android/
+ios/
+web-build/
+dist/
+build/
+*.keystore
+android/app/debug.keystore
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Env
+.env
+.env.*.local
+
+# Lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# IDEs
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# macOS
+.DS_Store
+
+# Bundler
+.bundle/
+
+# Gradle
+.gradle/
+
+# Misc
+.turbo/
+coverage/
+/.parcel-cache# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
 # dependencies
 node_modules/
