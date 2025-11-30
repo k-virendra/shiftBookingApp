@@ -1,24 +1,33 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { ShiftProvider } from '../src/context/ShiftContext';
+import { AvailableShifts } from '../src/screens/AvailableShifts';
+import { MyShifts } from '../src/screens/MyShifts';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+const Tab = createBottomTabNavigator();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <ShiftProvider>
+        <Tab.Navigator
+          screenOptions={({ route }) => ({
+            tabBarIcon: ({ focused, color, size }) => {
+              let iconName;
+              if (route.name === 'My Shifts') {
+                iconName = focused ? 'calendar' : 'calendar-outline';
+              } else if (route.name === 'Available Shifts') {
+                iconName = focused ? 'list' : 'list-outline';
+              }
+              return <Ionicons name={iconName} size={size} color={color} />;
+            },
+            tabBarActiveTintColor: '#007AFF',
+            tabBarInactiveTintColor: 'gray',
+            headerStyle: { backgroundColor: '#fff' },
+          })}
+        >
+          <Tab.Screen name="My Shifts" component={MyShifts} />
+          <Tab.Screen name="Available Shifts" component={AvailableShifts} />
+        </Tab.Navigator>
+    </ShiftProvider>
   );
 }
